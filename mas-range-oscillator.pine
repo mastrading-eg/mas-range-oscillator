@@ -6,16 +6,14 @@ indicator("MAS Range Oscillator", shorttitle="MAS RNG", overlay=true, max_labels
 
 // ================= المدخلات =================
 grpA = "القمم والقيعان"
-isIntraday = timeframe.isintraday
-autoTune   = input.bool(true, "ضبط تلقائي للفريم (اليومي يأخذ قمم أطول)", group=grpA)
-pivLeftIn  = input.int(5, "شموع على يسار القمة/القاع", minval=1, maxval=50, group=grpA)
-pivRightIn = input.int(3, "شموع على يمين القمة/القاع (التأكيد)", minval=1, maxval=50, group=grpA, tooltip="القمة أو القاع مش بيتأكد غير بعد ما تقفل الشموع اللي على اليمين. ده اللي بيمنع إعادة الرسم.")
+pivLeftIn  = input.int(8, "شموع على يسار القمة/القاع", minval=1, maxval=50, group=grpA)
+pivRightIn = input.int(8, "شموع على يمين القمة/القاع (التأكيد)", minval=1, maxval=50, group=grpA, tooltip="القمة أو القاع مش بيتأكد غير بعد ما تقفل الشموع اللي على اليمين. ده اللي بيمنع إعادة الرسم.")
 rangeMode  = input.string("آخر قمة وآخر قاع", "حدود النطاق", options=["آخر قمة وآخر قاع", "أعلى قمة وأدنى قاع (N شمعة)"], group=grpA)
 lookback   = input.int(60, "N شمعة (للمدى الواسع)", minval=10, maxval=500, group=grpA)
 
 grpB = "الإشارات"
-buyZone     = input.int(25, "منطقة الدخول: أقل من (%)", minval=1, maxval=49, group=grpB)
-sellZone    = input.int(75, "منطقة الخروج: أعلى من (%)", minval=51, maxval=99, group=grpB)
+buyZone     = input.int(30, "منطقة الدخول: أقل من (%)", minval=1, maxval=49, group=grpB)
+sellZone    = input.int(80, "منطقة الخروج: أعلى من (%)", minval=51, maxval=99, group=grpB)
 confirmBull = input.bool(true, "تأكيد الدخول بشمعة صاعدة (إغلاق > فتح)", group=grpB)
 confirmBear = input.bool(true, "تأكيد الخروج بشمعة هابطة (إغلاق < فتح)", group=grpB)
 atrLen      = input.int(14, "ATR", minval=1, group=grpB)
@@ -29,16 +27,16 @@ divMaxBars = input.int(40, "أقصى مسافة بين القاعين/القمت
 
 grpC = "الوقف والهدف"
 showRisk = input.bool(true, "اعرض خط الوقف والهدف", group=grpC)
-stopMult = input.float(2.0, "الوقف = الدخول − (× ATR)", minval=0.1, step=0.1, group=grpC)
+stopMult = input.float(1.5, "الوقف = الدخول − (× ATR)", minval=0.1, step=0.1, group=grpC)
 
 grpD = "الشكل"
 showPivots = input.bool(true, "علّم القمم والقيعان", group=grpD)
 showBg     = input.bool(true, "تظليل مناطق الدخول والخروج", group=grpD)
 showTable  = input.bool(true, "جدول الحالة", group=grpD)
 
-// ================= إعدادات حسب الفريم =================
-int pivL = autoTune ? (isIntraday ? pivLeftIn : pivLeftIn + 2) : pivLeftIn
-int pivR = autoTune ? (isIntraday ? pivRightIn : pivRightIn + 1) : pivRightIn
+// ================= أطوال القمم والقيعان =================
+int pivL = pivLeftIn
+int pivR = pivRightIn
 
 // ================= القمم والقيعان =================
 phVal = ta.pivothigh(high, pivL, pivR)
